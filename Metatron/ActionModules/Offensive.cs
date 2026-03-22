@@ -1000,10 +1000,10 @@ namespace Metatron.ActionModules
                     }
 
                     //if (_targetInModuleOptimalRangeBand(m, moduleTarget.Distance))
-                    if (ammoTypeId == -1 || ammoTypeId != chargeTypeId)
+                    if (ammoTypeId != -1 && ammoTypeId != chargeTypeId)
                     {
                         LogMessage(methodName, LogSeverityTypes.Debug,
-                                   "Deactivating module \'{0}\' with target \'{1}\' ({2}, {3}) due to range.",
+                                   "Deactivating module \'{0}\' with target \'{1}\' ({2}, {3}) due to ammo mismatch.",
                                    moduleItem.Name, moduleTarget.Name, moduleTarget.ID, moduleTarget.Distance);
                         module.Deactivate();
                     }
