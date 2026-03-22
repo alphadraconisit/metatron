@@ -68,7 +68,7 @@ namespace Metatron.Core.Config
             AddDefaultConfigProperty(new ConfigProperty<bool>(ONLY_CHAIN_WHEN_ALONE, false));
             AddDefaultConfigProperty(new ConfigProperty<long>(MINIMUM_CHAIN_BOUNTY, 2000000));
             AddDefaultConfigProperty(new ConfigProperty<bool>(IS_ANOMALY_MODE, false));
-            AddDefaultConfigProperty(new ConfigProperty<int>(WarpInDistanceTag, 30));
+            AddDefaultConfigProperty(new ConfigProperty<int>(WarpInDistanceTag, 40000));
 
             var statusByAnomalyType = new List<Pair<string, bool>>
                 {

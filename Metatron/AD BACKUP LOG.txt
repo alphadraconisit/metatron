@@ -1,0 +1,497 @@
+1227 changed attackers destro frig
+switch (entity.GroupID)
+			{
+				case (int)GroupIDs.AsteroidRogueDroneBattleCruiser:
+				case (int)GroupIDs.AsteroidRogueDroneBattleship:
+				case (int)GroupIDs.AsteroidRogueDroneCruiser:
+				case (int)GroupIDs.AsteroidRogueDroneDestroyer:
+				case (int)GroupIDs.AsteroidRogueDroneFrigate:
+					return true;
+			}
+to
+switch (entity.GroupID)
+			{
+				case (int)GroupIDs.AsteroidRogueDroneDestroyer:
+				case (int)GroupIDs.AsteroidRogueDroneFrigate:
+				case (int)GroupIDs.AsteroidRogueDroneBattleCruiser:
+				case (int)GroupIDs.AsteroidRogueDroneBattleship:
+				case (int)GroupIDs.AsteroidRogueDroneCruiser:
+					return true;
+			}
+
+1242 changed attackers destro frig
+placed at top of list
+				case (int)GroupIDs.MissionAmarrEmpireFrigate:
+				case (int)GroupIDs.MissionCaldariStateFrigate:
+				case (int)GroupIDs.MissionCONCORDFrigate:
+				case (int)GroupIDs.MissionGallenteFederationFrigate:
+				case (int)GroupIDs.MissionGenericFrigates:
+				case (int)GroupIDs.MissionKhanidFrigate:
+				case (int)GroupIDs.MissionMinmatarRepublicFrigate:
+				case (int)GroupIDs.MissionMorduFrigate:
+				case (int)GroupIDs.MissionThukkerFrigate:
+				case (int)GroupIDs.DeadspaceAngelCartelFrigate:
+				case (int)GroupIDs.DeadspaceBloodRaidersFrigate:
+				case (int)GroupIDs.DeadspaceRogueDroneFrigate:
+				case (int)GroupIDs.DeadspaceSerpentisFrigate:
+				case (int)GroupIDs.DeadspaceGuristasFrigate:
+				case (int)GroupIDs.AsteroidAngelCartelFrigate:
+				case (int)GroupIDs.AsteroidAngelCartelCommanderFrigate:
+				case (int)GroupIDs.AsteroidBloodRaidersFrigate:
+				case (int)GroupIDs.AsteroidBloodRaidersCommanderFrigate:
+				case (int)GroupIDs.AsteroidGuristasFrigate:
+				case (int)GroupIDs.AsteroidGuristasCommanderFrigate:
+				case (int)GroupIDs.AsteroidRogueDroneFrigate:
+				case (int)GroupIDs.AsteroidRogueDroneCommanderFrigate:
+				case (int)GroupIDs.AsteroidSanshasNationFrigate:
+				case (int)GroupIDs.AsteroidSanshasNationCommanderFrigate:
+				case (int)GroupIDs.AsteroidSerpentisFrigate:
+				case (int)GroupIDs.AsteroidSerpentisCommanderFrigate:
+					return (int)RattingTargetPriorities.Kill_Frigate;
+				case (int)GroupIDs.MissionAmarrEmpireDestroyer:
+				case (int)GroupIDs.MissionCaldariStateDestroyer:
+				case (int)GroupIDs.MissionCONCORDDestroyer:
+				case (int)GroupIDs.MissionGallenteFederationDestroyer:
+				case (int)GroupIDs.MissionGenericDestroyers:
+				case (int)GroupIDs.MissionKhanidDestroyer:
+				case (int)GroupIDs.MissionMinmatarRepublicDestroyer:
+				case (int)GroupIDs.MissionMorduDestroyer:
+				case (int)GroupIDs.MissionThukkerDestroyer:
+				case (int)GroupIDs.DeadspaceAngelCartelDestroyer:
+				case (int)GroupIDs.DeadspaceBloodRaidersDestroyer:
+				case (int)GroupIDs.DeadspaceRogueDroneDestroyer:
+				case (int)GroupIDs.DeadspaceSerpentisDestroyer:
+				case (int)GroupIDs.DeadspaceGuristasDestroyer:
+				case (int)GroupIDs.AsteroidAngelCartelDestroyer:
+				case (int)GroupIDs.AsteroidAngelCartelCommanderDestroyer:
+				case (int)GroupIDs.AsteroidBloodRaidersDestroyer:
+				case (int)GroupIDs.AsteroidBloodRaidersCommanderDestroyer:
+				case (int)GroupIDs.AsteroidGuristasDestroyer:
+				case (int)GroupIDs.AsteroidGuristasCommanderDestroyer:
+				case (int)GroupIDs.AsteroidRogueDroneDestroyer:
+				case (int)GroupIDs.AsteroidRogueDroneCommanderDestroyer:
+				case (int)GroupIDs.AsteroidSanshasNationDestroyer:
+				case (int)GroupIDs.AsteroidSanshasNationCommanderDestroyer:
+				case (int)GroupIDs.AsteroidSerpentisDestroyer:
+				case (int)GroupIDs.AsteroidSerpentisCommanderDestroyer:
+					return (int)RattingTargetPriorities.Kill_Destroyer;
+
+
+
+1326 targetqueue
+  else
+            {
+                Core.Metatron.EntityCache.GetEntityInfo(entity.TypeID);
+                signatureRadius = 30;
+            }
+to
+  else
+            {
+                Core.Metatron.EntityCache.GetEntityInfo(entity.TypeID);
+                signatureRadius = 100;
+            }
+
+
+
+
+            // Combine these into a single priority value
+            var priority = (0.8 * trackingScore) + 
+                           (0.3 * rewardScore);
+to
+            // Combine these into a single priority value
+            var priority = (0.5 * trackingScore) + 
+                           (1.0 * rewardScore);
+01:40:43 pm | Debug    | Ratting.KillRats                         | Should not chain spawns, wiping this spawn.
+01:40:43 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Cleric (9002203197000011929) - Asking ESI what it is
+01:40:43 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000011929, priority 9, sub priority 50, type Kill
+01:40:43 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Shade (9002203197000011927) - Asking ESI what it is
+01:40:43 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000011927, priority 7, sub priority 50, type Kill
+01:40:43 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Friar (9002203197000011928) - Asking ESI what it is
+01:40:43 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000011928, priority 9, sub priority 50, type Kill
+01:40:45 pm | Debug    | MeCache.Pulse                            | Me.GetActiveDrones returned a null list.
+01:40:45 pm | Standard | Targeting.TargetEntity                   | Locking target Blood Shade (9002203197000011927) at distance 32678.96
+
+
+AD 1348 changed to
+            // Combine these into a single priority value
+            var priority = (0.1 * trackingScore) + 
+                           (3.0 * rewardScore);
+
+
+01:52:36 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Friar (9002203197000014697) - Asking ESI what it is
+01:52:36 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000014697, priority 9, sub priority 50, type Kill
+01:52:36 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Seer (9002203197000014700) - Asking ESI what it is
+01:52:36 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000014700, priority 7, sub priority 50, type Kill
+01:52:36 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Friar (9002203197000014699) - Asking ESI what it is
+01:52:36 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000014699, priority 9, sub priority 50, type Kill
+01:52:36 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Friar (9002203197000014698) - Asking ESI what it is
+01:52:36 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000014698, priority 9, sub priority 50, type Kill
+
+1407 attackers
+
+            // Combine these into a single priority value
+            var priority = (1.5 * trackingScore) + 
+                           (15.0 * rewardScore);
+						   
+
+02:18:21 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Harbinger (9002203197000024247) - Asking ESI what it is
+02:18:21 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000024247, priority 8, sub priority 50, type Kill
+02:18:21 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Sage (9002203197000024245) - Asking ESI what it is
+02:18:21 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000024245, priority 10, sub priority 50, type Kill
+02:18:21 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Sage (9002203197000024246) - Asking ESI what it is
+02:18:21 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000024246, priority 10, sub priority 50, type Kill
+02:18:21 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Arch Priest (9002203197000024244) - Asking ESI what it is
+02:18:21 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000024244, priority 10, sub priority 50, type Kill
+
+
+
+1421 attackers
+            // Combine these into a single priority value
+            var priority = (15.0 * trackingScore) + 
+                           (1.0 * rewardScore);
+						   
+						   
+added lancer
+			switch (groupId)
+			{
+				case (int)GroupIDs.LargeCollidableObject:
+				case (int)GroupIDs.LargeCollidableShip:
+				case (int)GroupIDs.SentryGun:
+				case (int)GroupIDs.ConcordDrone:
+				case (int)GroupIDs.CustomsOfficial:
+				case (int)GroupIDs.PoliceDrone:
+				case (int)GroupIDs.ConvoyDrone:
+				case (int)GroupIDs.FactionDrone:
+				case (int)GroupIDs.Billboard:
+				case (int)GroupIDs.SpawnContainer:
+				case (int)GroupIDs.Orbital_Infrastructure:
+				case (int)GroupIDs.AutothysianLancer:
+					return true;
+				default:
+					return false;
+					
+					
+after restart
+
+02:37:24 pm | Debug    | Ratting.KillRats                         | Should not chain spawns, wiping this spawn.
+02:37:24 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Elder Blood Seeker (9002203197000033690) - Asking ESI what it is
+02:37:24 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000033690, priority 11, sub priority 50, type Kill
+02:37:24 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Archbishop (9002203197000033689) - Asking ESI what it is
+02:37:24 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000033689, priority 8, sub priority 50, type Kill
+02:37:24 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Elder Blood Upholder (9002203197000033691) - Asking ESI what it is
+02:37:24 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000033691, priority 5, sub priority 50, type Kill
+
+
+03:06:28 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Bishop (9002203197000043375) - Asking ESI what it is
+03:06:28 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000043375, priority 7, sub priority 50, type Kill
+03:06:28 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Seer (9002203197000043373) - Asking ESI what it is
+03:06:28 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000043373, priority 7, sub priority 50, type Kill
+03:06:28 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Seer (9002203197000043374) - Asking ESI what it is
+03:06:28 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000043374, priority 7, sub priority 50, type Kill
+03:06:28 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Diviner (9002203197000043371) - Asking ESI what it is
+03:06:28 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000043371, priority 11, sub priority 50, type Kill
+03:06:28 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Reaver (9002203197000043372) - Asking ESI what it is
+03:06:28 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000043372, priority 11, sub priority 50, type Kill
+
+03:10:44 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Bishop (9002203197000044545) - Asking ESI what it is
+03:10:44 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000044545, priority 7, sub priority 50, type Kill
+03:10:44 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Seer (9002203197000044544) - Asking ESI what it is
+03:10:44 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000044544, priority 7, sub priority 50, type Kill
+03:10:44 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Elder Blood Herald (9002203197000044546) - Asking ESI what it is
+03:10:44 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000044546, priority 5, sub priority 50, type Kill
+03:10:44 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Elder Blood Follower (9002203197000044543) - Asking ESI what it is
+03:10:44 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000044543, priority 5, sub priority 50, type Kill
+
+
+changed enums metatron
+
+   public enum TargetPriorities    //Lower is higher priority
+    {
+        Kill_WarpScrambler = 0,
+        Kill_ElectronicWarfare,
+        Kill_BattleShip = (+ 5),
+        Kill_BattleCruiser = (+ 5),
+        Kill_Cruiser = (+ 5),
+        Kill_Destroyer,
+        Kill_Frigate,
+
+no change 1st
+
+changed enums metatron.core 1531
+    public enum TargetPriorities    //Lower is higher priority
+    {
+        Kill_EnergyNeutralizer = 0,
+        Kill_WarpScrambler,
+        Kill_TargetJammer,
+        Kill_Webifier,
+        Kill_RemoteSensorDampener,
+        Kill_OtherElectronicWarfare,
+        Kill_DestructibleSentryGun,
+        Kill_BattleCruiser (+ 5),			//Battlecruiser above BattleShip and Destroyer above Cruiser because
+        Kill_BattleShip (+ 5),            //both do about the same damage, but BattleCruisers are much easier to
+        Kill_Destroyer,				//pop than BattleShips and same for Destoryers vs Cruisers, thus should
+        Kill_Cruiser (+ 5),				//be higher priority to faster eliminate incoming DPS
+        Kill_Frigate,
+        Kill_LargeCollidableObject,
+        Kill_Other,
+        Wreck_TractorSalvage,
+        Mining
+
+
+03:39:17 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Arch Priest (9002203197000048534) - Asking ESI what it is
+03:39:17 pm | Debug    | Ratting.CheckNpcs                        | Shouldn't chain spawns or we're wiping this spawn, npc check passed.
+03:39:17 pm | Debug    | Ratting.KillRats                         | Should not chain spawns, wiping this spawn.
+03:39:17 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Arch Sage (9002203197000048531) - Asking ESI what it is
+03:39:17 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000048531, priority 10, sub priority 50, type Kill
+03:39:17 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Priest (9002203197000048533) - Asking ESI what it is
+03:39:17 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000048533, priority 10, sub priority 50, type Kill
+03:39:17 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Oracle (9002203197000048532) - Asking ESI what it is
+03:39:17 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000048532, priority 8, sub priority 50, type Kill
+03:39:17 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Arch Priest (9002203197000048534) - Asking ESI what it is
+03:39:17 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000048534, priority 10, sub priority 50, type Kill
+03:39:17 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Archon (9002203197000048535) - Asking ESI what it is
+03:39:17 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000048535, priority 8, sub priority 50, type Kill
+03:39:19 pm | Debug    | MeCache.Pulse                            | Me.GetActiveDrones returned a null list.
+
+		
+changed enums metatron.core 1541
+
+    public enum TargetPriorities    //Lower is higher priority
+    {
+        Kill_EnergyNeutralizer = 0,
+        Kill_WarpScrambler,
+        Kill_TargetJammer,
+        Kill_Webifier,
+        Kill_RemoteSensorDampener,
+        Kill_OtherElectronicWarfare,
+        Kill_Destroyer,				//pop than BattleShips and same for Destoryers vs Cruisers, thus should
+        Kill_Frigate,
+        Kill_DestructibleSentryGun,
+        Kill_BattleCruiser = (+ 5),			//Battlecruiser above BattleShip and Destroyer above Cruiser because
+        Kill_Cruiser = (+ 5),				//be higher priority to faster eliminate incoming DPS
+        Kill_BattleShip = (+ 5),            //both do about the same damage, but BattleCruisers are much easier to
+        Kill_LargeCollidableObject,
+        Kill_Other,
+        Wreck_TractorSalvage,
+        Mining
+
+03:44:53 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Diviner (9002203197000048793) - Asking ESI what it is
+03:44:53 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000048793, priority 11, sub priority 50, type Kill
+03:44:53 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Shade (9002203197000048795) - Asking ESI what it is
+03:44:53 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000048795, priority 7, sub priority 50, type Kill
+03:44:53 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Seer (9002203197000048794) - Asking ESI what it is
+03:44:53 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000048794, priority 7, sub priority 50, type Kill
+03:44:53 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Seer (9002203197000048791) - Asking ESI what it is
+03:44:53 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000048791, priority 7, sub priority 50, type Kill
+03:44:53 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Diviner (9002203197000048792) - Asking ESI what it is
+03:44:53 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000048792, priority 11, sub priority 50, type Kill
+
+restarted 1600
+
+04:00:12 pm | Debug    | Ratting.KillRats                         | Should not chain spawns, wiping this spawn.
+04:00:12 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Fanatic (9002203197000056516) - Asking ESI what it is
+04:00:12 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000056516, priority 7, sub priority 50, type Kill
+04:00:12 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Exorcist (9002203197000056515) - Asking ESI what it is
+04:00:12 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000056515, priority 7, sub priority 50, type Kill
+04:00:12 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Phantom (9002203197000056514) - Asking ESI what it is
+04:00:12 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000056514, priority 7, sub priority 50, type Kill
+04:00:12 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Cleric (9002203197000056517) - Asking ESI what it is
+04:00:12 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000056517, priority 9, sub priority 50, type Kill
+04:00:12 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Cleric (9002203197000056518) - Asking ESI what it is
+04:00:12 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000056518, priority 9, sub priority 50, type Kill
+04:00:12 pm | Standard | EntityCache.TryGetEntityInfo             | Caght exception while updating EntityCache:
+04:02:25 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Engraver (9002203197000057841) - Asking ESI what it is
+04:02:25 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000057841, priority 11, sub priority 50, type Kill
+04:02:25 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Oracle (9002203197000057840) - Asking ESI what it is
+04:02:25 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000057840, priority 8, sub priority 50, type Kill
+04:02:25 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Oracle (9002203197000057839) - Asking ESI what it is
+04:02:25 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000057839, priority 8, sub priority 50, type Kill
+04:02:25 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Diviner (9002203197000057842) - Asking ESI what it is
+04:02:25 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000057842, priority 11, sub priority 50, type Kill
+04:02:25 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Engraver (9002203197000057843) - Asking ESI what it is
+04:02:25 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000057843, priority 11, sub priority 50, type Kill
+
+restart
+04:02:25 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Engraver (9002203197000057841) - Asking ESI what it is
+04:02:25 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000057841, priority 11, sub priority 50, type Kill
+04:02:25 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Oracle (9002203197000057840) - Asking ESI what it is
+04:02:25 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000057840, priority 8, sub priority 50, type Kill
+04:02:25 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Oracle (9002203197000057839) - Asking ESI what it is
+04:02:25 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000057839, priority 8, sub priority 50, type Kill
+04:02:25 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Diviner (9002203197000057842) - Asking ESI what it is
+04:02:25 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000057842, priority 11, sub priority 50, type Kill
+04:02:25 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Engraver (9002203197000057843) - Asking ESI what it is
+04:02:25 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000057843, priority 11, sub priority 50, type Kill
+
+
+
+1617 enums metatron
+
+    public enum TargetPriorities    //Lower is higher priority
+    {
+        Kill_WarpScrambler = 0,
+        Kill_ElectronicWarfare,
+        Kill_BattleShip = (+ 5),
+        Kill_BattleCruiser = (+ 5),
+        Kill_Cruiser = 15,
+        Kill_Destroyer,
+        Kill_Frigate,
+        Kill_LargeCollidableObject,
+        Kill_Other,
+        Wreck_Salvage,
+        Wreck_Loot,
+        Mining
+    }
+enums metatron.core
+
+    public enum RattingTargetPriorities	//Do battleships last as they're usually triggers
+	{
+        Kill_EnergyNeutralizer = 0,
+		Kill_WarpScrambler,
+		Kill_ElectronicWarfare,
+		Kill_Frigate,
+		Kill_Destroyer,				
+		Kill_DestructibleSentryGun,
+		Kill_BattleCruiser,						
+		Kill_Cruiser,				
+		Kill_LargeCollidableObject,
+		Kill_Other,
+		Kill_BattleShip,
+		Wreck_TractorSalvage,
+		Mining
+	}
+
+2009 restart
+
+08:08:40 pm | Debug    | Ratting.KillRats                         | Should not chain spawns, wiping this spawn.
+08:08:40 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Reaver (9002203197000126811) - Asking ESI what it is
+08:08:40 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000126811, priority 11, sub priority 50, type Kill
+08:08:40 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Engraver (9002203197000126813) - Asking ESI what it is
+08:08:40 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000126813, priority 11, sub priority 50, type Kill
+08:08:40 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Engraver (9002203197000126814) - Asking ESI what it is
+08:08:40 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000126814, priority 11, sub priority 50, type Kill
+08:08:40 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Cardinal (9002203197000126812) - Asking ESI what it is
+08:08:40 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000126812, priority 8, sub priority 50, type Kill
+08:08:40 pm | Standard | EntityCache.TryGetEntityInfo             | Caght exception while updating EntityCache:
+
+
+08:08:40 pm | Debug    | Ratting.KillRats                         | Should not chain spawns, wiping this spawn.
+08:08:40 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Reaver (9002203197000126811) - Asking ESI what it is
+08:08:40 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000126811, priority 11, sub priority 50, type Kill
+08:08:40 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Engraver (9002203197000126813) - Asking ESI what it is
+08:08:40 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000126813, priority 11, sub priority 50, type Kill
+08:08:40 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Engraver (9002203197000126814) - Asking ESI what it is
+08:08:40 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000126814, priority 11, sub priority 50, type Kill
+08:08:40 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Cardinal (9002203197000126812) - Asking ESI what it is
+08:08:40 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000126812, priority 8, sub priority 50, type Kill
+08:08:40 pm | Standard | EntityCache.TryGetEntityInfo             | Caght exception while updating EntityCache:
+
+01sep 1115 reset all files from github and reprocessed through VS
+first test
+11:22:54 am | Standard | Movement.ApproachEntity                  | Approaching entity 8B-SAJ V - Asteroid Belt 1 (40251573)
+11:22:54 am | Debug    | Ratting.CheckNpcs                        | Shouldn't chain spawns or we're wiping this spawn, npc check passed.
+11:22:54 am | Debug    | Ratting.KillRats                         | Should not chain spawns, wiping this spawn.
+11:22:54 am | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Elder Blood Worshipper (9002203197000241244) - Asking ESI what it is
+11:22:54 am | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000241244, priority 5, sub priority 50, type Kill
+11:22:54 am | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Phantom (9002203197000241247) - Asking ESI what it is
+11:22:54 am | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000241247, priority 7, sub priority 50, type Kill
+11:22:54 am | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Elder Blood Seeker (9002203197000241246) - Asking ESI what it is
+11:22:54 am | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000241246, priority 11, sub priority 50, type Kill
+11:22:54 am | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Shade (9002203197000241248) - Asking ESI what it is
+11:22:54 am | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000241248, priority 7, sub priority 50, type Kill
+11:22:54 am | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Bishop (9002203197000241245) - Asking ESI what it is
+11:22:54 am | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000241245, priority 7, sub priority 50, type Kill
+11:22:55 am | Standard | EntityCache.TryGetEntityInfo             | Caght exception while updating EntityCache:
+
+second test changing priorities to add +10 on all
+
+12:15:51 pm | Standard | Movement.OrbitEntity                     | Orbiting entity Asteroid (Solid Pyroxeres) (70409449) at distance 25000.
+12:15:53 pm | Debug    | MeCache.Pulse                            | Me.GetActiveDrones returned a null list.
+12:15:55 pm | Debug    | MeCache.Pulse                            | Me.GetActiveDrones returned a null list.
+12:15:55 pm | Debug    | Ratting.CheckNpcs                        | Shouldn't chain spawns or we're wiping this spawn, npc check passed.
+12:15:55 pm | Debug    | Ratting.KillRats                         | Should not chain spawns, wiping this spawn.
+12:15:55 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Engraver (9002203197000253299) - Asking ESI what it is
+12:15:55 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000253299, priority 11, sub priority 50, type Kill
+12:15:55 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Apostle (9002203197000253298) - Asking ESI what it is
+12:15:55 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000253298, priority 8, sub priority 50, type Kill
+12:15:55 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Diviner (9002203197000253300) - Asking ESI what it is
+12:15:55 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000253300, priority 11, sub priority 50, type Kill
+12:15:55 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Diviner (9002203197000253302) - Asking ESI what it is
+12:15:55 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000253302, priority 11, sub priority 50, type Kill
+12:15:55 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Oracle (9002203197000253301) - Asking ESI what it is
+12:15:55 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000253301, priority 8, sub priority 50, type Kill
+12:15:55 pm | Standard | EntityCache.TryGetEntityInfo             | Caght exception while updating EntityCache:
+[no change after tracking modified and ran vs]
+
+1230 rebuilt metatron exe
+12:36:30 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Apostle (9002203197000253298) - Asking ESI what it is
+12:36:30 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000253298, priority 8, sub priority 50, type Kill
+12:36:30 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Oracle (9002203197000253301) - Asking ESI what it is
+12:36:30 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000253301, priority 8, sub priority 50, type Kill
+12:36:30 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Engraver (9002203197000253299) - Asking ESI what it is
+12:36:30 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000253299, priority 11, sub priority 50, type Kill
+12:36:30 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Diviner (9002203197000253300) - Asking ESI what it is
+12:36:30 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000253300, priority 11, sub priority 50, type Kill
+12:36:30 pm | Debug    | TargetQueue.GetTargetPriority            | Tried to get priority on unknown target Blood Diviner (9002203197000253302) - Asking ESI what it is
+12:36:30 pm | Debug    | TargetQueue.EnqueueTarget                | Queueing entity with id 9002203197000253302, priority 11, sub priority 50, type Kill
+12:36:30 pm | Standard | EntityCache.TryGetEntityInfo             | Caght exception while updating EntityCache:
+[no change after rebuild]
+
+1400 test worked, injected code to show data in log
+injecting more core showing tag ALPHADRACONIShhmm
+test code showing
+no change in priority
+
+02:14:17 pm | Debug    | MeCache.Pulse                            | Me.GetActiveDrones returned a null list.
+02:14:17 pm | Standard | Movement.ProcessEntity                   | Destination entity 70411458 not found; dequeueing.
+02:14:17 pm | Debug    | Ratting.CheckNpcs                        | Shouldn't chain spawns or we're wiping this spawn, npc check passed.
+02:14:17 pm | Debug    | Ratting.KillRats                         | Should not chain spawns, wiping this spawn.
+02:14:17 pm | Debug    | TargetQueue.GetTargetPriority            | ALPHADRACONIS1400 Tried to get priority on unknown target Blood Cardinal (9002203496000017355) - Asking ESI what it is
+02:14:17 pm | Debug    | TargetQueue.EnqueueTarget                | ALPHADRACONIS1400 Queueing entity with id 9002203496000017355, priority 8, sub priority 50, type Kill
+02:14:17 pm | Debug    | TargetQueue.GetTargetPriority            | ALPHADRACONIS1400 Tried to get priority on unknown target Elder Blood Seeker (9002203496000017352) - Asking ESI what it is
+02:14:17 pm | Debug    | TargetQueue.EnqueueTarget                | ALPHADRACONIS1400 Queueing entity with id 9002203496000017352, priority 11, sub priority 50, type Kill
+02:14:17 pm | Debug    | TargetQueue.GetTargetPriority            | ALPHADRACONIS1400 Tried to get priority on unknown target Blood Archon (9002203496000017353) - Asking ESI what it is
+02:14:17 pm | Debug    | TargetQueue.EnqueueTarget                | ALPHADRACONIS1400 Queueing entity with id 9002203496000017353, priority 8, sub priority 50, type Kill
+02:14:17 pm | Debug    | TargetQueue.GetTargetPriority            | ALPHADRACONIS1400 Tried to get priority on unknown target Elder Blood Follower (9002203496000017354) - Asking ESI what it is
+02:14:17 pm | Debug    | TargetQueue.EnqueueTarget                | ALPHADRACONIS1400 Queueing entity with id 9002203496000017354, priority 5, sub priority 50, type Kill
+02:14:19 pm | Debug    | MeCache.Pulse                            | Me.GetActiveDrones returned a null list.
+
+02:15:53 pm | Debug    | TargetQueue.EnqueueTarget                | ALPHADRACONIS1400 Queueing entity with id 9002203496000017684, priority 11, sub priority 50, type Kill
+02:15:53 pm | Debug    | TargetQueue.GetTargetPriority            | ALPHADRACONIS1400 Tried to get priority on unknown target Blood Diviner (9002203496000017682) - Asking ESI what it is
+02:15:53 pm | Debug    | TargetQueue.EnqueueTarget                | ALPHADRACONIS1400 Queueing entity with id 9002203496000017682, priority 11, sub priority 50, type Kill
+02:15:53 pm | Debug    | TargetQueue.GetTargetPriority            | ALPHADRACONIS1400 Tried to get priority on unknown target Blood Monsignor (9002203496000017685) - Asking ESI what it is
+02:15:53 pm | Debug    | TargetQueue.EnqueueTarget                | ALPHADRACONIS1400 Queueing entity with id 9002203496000017685, priority 8, sub priority 50, type Kill
+02:15:53 pm | Debug    | TargetQueue.GetTargetPriority            | ALPHADRACONIS1400 Tried to get priority on unknown target Blood Reaver (9002203496000017683) - Asking ESI what it is
+02:15:53 pm | Debug    | TargetQueue.EnqueueTarget                | ALPHADRACONIS1400 Queueing entity with id 9002203496000017683, priority 11, sub priority 50, type Kill
+02:15:55 pm | Debug    | MeCache.Pulse                            | Me.GetActiveDrones returned a null list.
+
+1520 code worked above
+no change in priority
+changing one more entry in enums to test
+
+03:31:44 pm | Debug    | TargetQueue.GetTargetPriority            | ALPHADRACONIS1400 Tried to get priority on unknown target Blood Arch Priest (9002203636000012520) - Asking ESI what it is
+03:31:44 pm | Debug    | TargetQueue.EnqueueTarget                | ALPHADRACONIS1400 Queueing entity with id 9002203636000012520, priority 10, sub priority 50, type Kill
+03:31:44 pm | Debug    | TargetQueue.GetTargetPriority            | ALPHADRACONIS1400 Tried to get priority on unknown target Blood Monsignor (9002203636000012519) - Asking ESI what it is
+03:31:44 pm | Debug    | TargetQueue.EnqueueTarget                | ALPHADRACONIS1400 Queueing entity with id 9002203636000012519, priority 11, sub priority 50, type Kill
+03:31:44 pm | Debug    | TargetQueue.GetTargetPriority            | ALPHADRACONIS1400 Tried to get priority on unknown target Blood Shadow Sage (9002203636000012521) - Asking ESI what it is
+03:31:44 pm | Debug    | TargetQueue.EnqueueTarget                | ALPHADRACONIS1400 Queueing entity with id 9002203636000012521, priority 10, sub priority 50, type Kill
+03:31:44 pm | Debug    | TargetQueue.GetTargetPriority            | ALPHADRACONIS1400 Tried to get priority on unknown target Blood Shadow Sage (9002203636000012522) - Asking ESI what it is
+03:31:44 pm | Debug    | TargetQueue.EnqueueTarget                | ALPHADRACONIS1400 Queueing entity with id 9002203636000012522, priority 10, sub priority 50, type Kill
+
+priority changed! double check ENUMS, the section with comments on the right
+maybe line number? yes seems line number
+to change lancer content
+
+03:43:37 pm | Debug    | TargetQueue.GetTargetPriority            | ALPHADRACONIS1400 Tried to get priority on unknown target Blood Diviner (9002203636000016400) - Asking ESI what it is
+03:43:37 pm | Debug    | TargetQueue.EnqueueTarget                | ALPHADRACONIS1400 Queueing entity with id 9002203636000016400, priority 7, sub priority 50, type Kill
+03:43:37 pm | Debug    | TargetQueue.GetTargetPriority            | ALPHADRACONIS1400 Tried to get priority on unknown target Blood Fanatic (9002203636000016401) - Asking ESI what it is
+03:43:37 pm | Debug    | TargetQueue.EnqueueTarget                | ALPHADRACONIS1400 Queueing entity with id 9002203636000016401, priority 9, sub priority 50, type Kill
+03:43:37 pm | Debug    | TargetQueue.GetTargetPriority            | ALPHADRACONIS1400 Tried to get priority on unknown target Blood Bishop (9002203636000016405) - Asking ESI what it is
+03:43:37 pm | Debug    | TargetQueue.EnqueueTarget                | ALPHADRACONIS1400 Queueing entity with id 9002203636000016405, priority 9, sub priority 50, type Kill
+03:43:37 pm | Debug    | TargetQueue.GetTargetPriority            | ALPHADRACONIS1400 Tried to get priority on unknown target Blood Engraver (9002203636000016404) - Asking ESI what it is
+03:43:37 pm | Debug    | TargetQueue.EnqueueTarget                | ALPHADRACONIS1400 Queueing entity with id 9002203636000016404, priority 7, sub priority 50, type Kill
+03:43:37 pm | Debug    | TargetQueue.GetTargetPriority            | ALPHADRACONIS1400 Tried to get priority on unknown target Blood Exorcist (9002203636000016403) - Asking ESI what it is
+03:43:37 pm | Debug    | TargetQueue.EnqueueTarget                | ALPHADRACONIS1400 Queueing entity with id 9002203636000016403, priority 9, sub priority 50, type Kill
+03:43:37 pm | Debug    | TargetQueue.GetTargetPriority            | ALPHADRACONIS1400 Tried to get priority on unknown target Blood Reaver (9002203636000016402) - Asking ESI what it is
+03:43:37 pm | Debug    | TargetQueue.EnqueueTarget                | ALPHADRACONIS1400 Queueing entity with id 9002203636000016402, priority 7, sub priority 50, type Kill
+

@@ -351,7 +351,8 @@ namespace Metatron.Core
 				case (int)GroupIDs.AsteroidBloodRaiderTitan:
 				case (int)GroupIDs.AsteroidGuristasTitan:
 				case (int)GroupIDs.AsteroidSerpentisTitan:
-					return true;
+                case (int)GroupIDs.RoamingSleepersCruiser:
+                    return true;
 			}
 			return false;
 		}
@@ -363,11 +364,11 @@ namespace Metatron.Core
 
 			switch (entity.GroupID)
 			{
-				case (int)GroupIDs.AsteroidRogueDroneBattleCruiser:
-				case (int)GroupIDs.AsteroidRogueDroneBattleship:
-				case (int)GroupIDs.AsteroidRogueDroneCruiser:
-				case (int)GroupIDs.AsteroidRogueDroneDestroyer:
-				case (int)GroupIDs.AsteroidRogueDroneFrigate:
+                case (int)GroupIDs.AsteroidRogueDroneDestroyer:
+                case (int)GroupIDs.AsteroidRogueDroneFrigate:
+                case (int)GroupIDs.AsteroidRogueDroneBattleCruiser:
+                case (int)GroupIDs.AsteroidRogueDroneCruiser:
+                case (int)GroupIDs.AsteroidRogueDroneBattleship:
 					return true;
 			}
 
@@ -390,7 +391,61 @@ namespace Metatron.Core
 		{
 			switch (groupId)
 			{
-				case (int)GroupIDs.MissionAmarrEmpireBattleship:
+                case (int)GroupIDs.MissionAmarrEmpireDestroyer:
+                case (int)GroupIDs.MissionCaldariStateDestroyer:
+                case (int)GroupIDs.MissionCONCORDDestroyer:
+                case (int)GroupIDs.MissionGallenteFederationDestroyer:
+                case (int)GroupIDs.MissionGenericDestroyers:
+                case (int)GroupIDs.MissionKhanidDestroyer:
+                case (int)GroupIDs.MissionMinmatarRepublicDestroyer:
+                case (int)GroupIDs.MissionMorduDestroyer:
+                case (int)GroupIDs.MissionThukkerDestroyer:
+                case (int)GroupIDs.DeadspaceAngelCartelDestroyer:
+                case (int)GroupIDs.DeadspaceBloodRaidersDestroyer:
+                case (int)GroupIDs.DeadspaceRogueDroneDestroyer:
+                case (int)GroupIDs.DeadspaceSerpentisDestroyer:
+                case (int)GroupIDs.DeadspaceGuristasDestroyer:
+                case (int)GroupIDs.AsteroidAngelCartelDestroyer:
+                case (int)GroupIDs.AsteroidAngelCartelCommanderDestroyer:
+                case (int)GroupIDs.AsteroidBloodRaidersDestroyer:
+                case (int)GroupIDs.AsteroidBloodRaidersCommanderDestroyer:
+                case (int)GroupIDs.AsteroidGuristasDestroyer:
+                case (int)GroupIDs.AsteroidGuristasCommanderDestroyer:
+                case (int)GroupIDs.AsteroidRogueDroneDestroyer:
+                case (int)GroupIDs.AsteroidRogueDroneCommanderDestroyer:
+                case (int)GroupIDs.AsteroidSanshasNationDestroyer:
+                case (int)GroupIDs.AsteroidSanshasNationCommanderDestroyer:
+                case (int)GroupIDs.AsteroidSerpentisDestroyer:
+                case (int)GroupIDs.AsteroidSerpentisCommanderDestroyer:
+                    return (int)RattingTargetPriorities.Kill_Destroyer;
+                case (int)GroupIDs.MissionAmarrEmpireFrigate:
+                case (int)GroupIDs.MissionCaldariStateFrigate:
+                case (int)GroupIDs.MissionCONCORDFrigate:
+                case (int)GroupIDs.MissionGallenteFederationFrigate:
+                case (int)GroupIDs.MissionGenericFrigates:
+                case (int)GroupIDs.MissionKhanidFrigate:
+                case (int)GroupIDs.MissionMinmatarRepublicFrigate:
+                case (int)GroupIDs.MissionMorduFrigate:
+                case (int)GroupIDs.MissionThukkerFrigate:
+                case (int)GroupIDs.DeadspaceAngelCartelFrigate:
+                case (int)GroupIDs.DeadspaceBloodRaidersFrigate:
+                case (int)GroupIDs.DeadspaceRogueDroneFrigate:
+                case (int)GroupIDs.DeadspaceSerpentisFrigate:
+                case (int)GroupIDs.DeadspaceGuristasFrigate:
+                case (int)GroupIDs.AsteroidAngelCartelFrigate:
+                case (int)GroupIDs.AsteroidAngelCartelCommanderFrigate:
+                case (int)GroupIDs.AsteroidBloodRaidersFrigate:
+                case (int)GroupIDs.AsteroidBloodRaidersCommanderFrigate:
+                case (int)GroupIDs.AsteroidGuristasFrigate:
+                case (int)GroupIDs.AsteroidGuristasCommanderFrigate:
+                case (int)GroupIDs.AsteroidRogueDroneFrigate:
+                case (int)GroupIDs.AsteroidRogueDroneCommanderFrigate:
+                case (int)GroupIDs.AsteroidSanshasNationFrigate:
+                case (int)GroupIDs.AsteroidSanshasNationCommanderFrigate:
+                case (int)GroupIDs.AsteroidSerpentisFrigate:
+                case (int)GroupIDs.AsteroidSerpentisCommanderFrigate:
+                    return (int)RattingTargetPriorities.Kill_Frigate;
+                case (int)GroupIDs.MissionAmarrEmpireBattleship:
 				case (int)GroupIDs.MissionCaldariStateBattleship:
 				case (int)GroupIDs.MissionCONCORDBattleship:
 				case (int)GroupIDs.MissionGallenteFederationBattleship:
@@ -446,33 +501,6 @@ namespace Metatron.Core
 				case (int)GroupIDs.AsteroidSerpentisBattleCruiser:
 				case (int)GroupIDs.AsteroidSerpentisCommanderBattleCruiser:
 					return (int)RattingTargetPriorities.Kill_BattleCruiser;
-				case (int)GroupIDs.MissionAmarrEmpireDestroyer:
-				case (int)GroupIDs.MissionCaldariStateDestroyer:
-				case (int)GroupIDs.MissionCONCORDDestroyer:
-				case (int)GroupIDs.MissionGallenteFederationDestroyer:
-				case (int)GroupIDs.MissionGenericDestroyers:
-				case (int)GroupIDs.MissionKhanidDestroyer:
-				case (int)GroupIDs.MissionMinmatarRepublicDestroyer:
-				case (int)GroupIDs.MissionMorduDestroyer:
-				case (int)GroupIDs.MissionThukkerDestroyer:
-				case (int)GroupIDs.DeadspaceAngelCartelDestroyer:
-				case (int)GroupIDs.DeadspaceBloodRaidersDestroyer:
-				case (int)GroupIDs.DeadspaceRogueDroneDestroyer:
-				case (int)GroupIDs.DeadspaceSerpentisDestroyer:
-				case (int)GroupIDs.DeadspaceGuristasDestroyer:
-				case (int)GroupIDs.AsteroidAngelCartelDestroyer:
-				case (int)GroupIDs.AsteroidAngelCartelCommanderDestroyer:
-				case (int)GroupIDs.AsteroidBloodRaidersDestroyer:
-				case (int)GroupIDs.AsteroidBloodRaidersCommanderDestroyer:
-				case (int)GroupIDs.AsteroidGuristasDestroyer:
-				case (int)GroupIDs.AsteroidGuristasCommanderDestroyer:
-				case (int)GroupIDs.AsteroidRogueDroneDestroyer:
-				case (int)GroupIDs.AsteroidRogueDroneCommanderDestroyer:
-				case (int)GroupIDs.AsteroidSanshasNationDestroyer:
-				case (int)GroupIDs.AsteroidSanshasNationCommanderDestroyer:
-				case (int)GroupIDs.AsteroidSerpentisDestroyer:
-				case (int)GroupIDs.AsteroidSerpentisCommanderDestroyer:
-					return (int)RattingTargetPriorities.Kill_Destroyer;
 				case (int)GroupIDs.MissionAmarrEmpireCruiser:
 				case (int)GroupIDs.MissionCaldariStateCruiser:
 				case (int)GroupIDs.MissionCONCORDCruiser:
@@ -500,34 +528,6 @@ namespace Metatron.Core
 				case (int)GroupIDs.AsteroidSerpentisCruiser:
 				case (int)GroupIDs.AsteroidSerpentisCommanderCruiser:
 					return (int)RattingTargetPriorities.Kill_Cruiser;
-				//Mission frigates
-				case (int)GroupIDs.MissionAmarrEmpireFrigate:
-				case (int)GroupIDs.MissionCaldariStateFrigate:
-				case (int)GroupIDs.MissionCONCORDFrigate:
-				case (int)GroupIDs.MissionGallenteFederationFrigate:
-				case (int)GroupIDs.MissionGenericFrigates:
-				case (int)GroupIDs.MissionKhanidFrigate:
-				case (int)GroupIDs.MissionMinmatarRepublicFrigate:
-				case (int)GroupIDs.MissionMorduFrigate:
-				case (int)GroupIDs.MissionThukkerFrigate:
-				case (int)GroupIDs.DeadspaceAngelCartelFrigate:
-				case (int)GroupIDs.DeadspaceBloodRaidersFrigate:
-				case (int)GroupIDs.DeadspaceRogueDroneFrigate:
-				case (int)GroupIDs.DeadspaceSerpentisFrigate:
-				case (int)GroupIDs.DeadspaceGuristasFrigate:
-				case (int)GroupIDs.AsteroidAngelCartelFrigate:
-				case (int)GroupIDs.AsteroidAngelCartelCommanderFrigate:
-				case (int)GroupIDs.AsteroidBloodRaidersFrigate:
-				case (int)GroupIDs.AsteroidBloodRaidersCommanderFrigate:
-				case (int)GroupIDs.AsteroidGuristasFrigate:
-				case (int)GroupIDs.AsteroidGuristasCommanderFrigate:
-				case (int)GroupIDs.AsteroidRogueDroneFrigate:
-				case (int)GroupIDs.AsteroidRogueDroneCommanderFrigate:
-				case (int)GroupIDs.AsteroidSanshasNationFrigate:
-				case (int)GroupIDs.AsteroidSanshasNationCommanderFrigate:
-				case (int)GroupIDs.AsteroidSerpentisFrigate:
-				case (int)GroupIDs.AsteroidSerpentisCommanderFrigate:
-					return (int)RattingTargetPriorities.Kill_Frigate;
 				default:
 					return (int)RattingTargetPriorities.Kill_Other;
 			}
@@ -762,7 +762,7 @@ namespace Metatron.Core
 				case (int)GroupIDs.Billboard:
 				case (int)GroupIDs.SpawnContainer:
 				case (int)GroupIDs.Orbital_Infrastructure:
-					return true;
+                    return true;
 				default:
 					return false;
 			}

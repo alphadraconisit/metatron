@@ -98,14 +98,14 @@ namespace Metatron.ActionModules
                     return;
             }
 
-            if (_meCache.Ship.ArmorPct < 95 || _defensiveConfiguration.AlwaysRunTank)
+            if (_meCache.Ship.ArmorPct < 85 || _defensiveConfiguration.AlwaysRunTank)
             {
                 if (!_ship.ActivateModuleList(_ship.ArmorRepairerModules, false))
                 {
                     return;
                 }
             }
-            else if (_meCache.Ship.ArmorPct >= 95 || !_defensiveConfiguration.AlwaysRunTank)
+            else if (_meCache.Ship.ArmorPct >= 85 || !_defensiveConfiguration.AlwaysRunTank)
             {
                 if (!_ship.DeactivateModuleList(_ship.ArmorRepairerModules, true))
                     return;
@@ -134,7 +134,7 @@ namespace Metatron.ActionModules
 
 			if (_defensiveConfiguration.AlwaysShieldBoost) return true;
 
-			var maxShieldToBoostTo = _meCache.Ship.MaxShield * 0.95;
+			var maxShieldToBoostTo = _meCache.Ship.MaxShield * 0.85;
 			var boosterActivationPoint = maxShieldToBoostTo - _ship.ShieldBoosterModules.First().ShieldBonus.GetValueOrDefault(0);
 
     		return _meCache.Ship.Shield <= boosterActivationPoint;

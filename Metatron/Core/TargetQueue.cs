@@ -394,8 +394,8 @@ namespace Metatron.Core
             double rewardScore = CalculateRewardScore(dogmaAttributes);
 
             // Combine these into a single priority value
-            var priority = (0.8 * trackingScore) + 
-                           (0.3 * rewardScore);
+            var priority = (1 / trackingScore) + 
+                           (3 * rewardScore);
 
             LogTrace(methodName, priority.ToString());
             return priority;

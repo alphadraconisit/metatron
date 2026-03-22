@@ -450,7 +450,8 @@ namespace Metatron
         AsteroidRogueDroneSuperCarrier = 1692,
         AsteroidSanshasSuperCarrier = 1688,
         AsteroidSerpentisTitan = 1690,
-        StasisGrappler = 1672
+        StasisGrappler = 1672,
+        RoamingSleepersCruiser = 1307
     }
 
 	public enum FactionIDs
@@ -546,12 +547,12 @@ namespace Metatron
         Kill_Webifier,
         Kill_RemoteSensorDampener,
         Kill_OtherElectronicWarfare,
+        Kill_Destroyer,				//pop than BattleShips and same for Destoryers vs Cruisers, thus should
+        Kill_Frigate,
         Kill_DestructibleSentryGun,
         Kill_BattleCruiser,			//Battlecruiser above BattleShip and Destroyer above Cruiser because
-        Kill_BattleShip,            //both do about the same damage, but BattleCruisers are much easier to
-        Kill_Destroyer,				//pop than BattleShips and same for Destoryers vs Cruisers, thus should
         Kill_Cruiser,				//be higher priority to faster eliminate incoming DPS
-        Kill_Frigate,
+        Kill_BattleShip,            //both do about the same damage, but BattleCruisers are much easier to
         Kill_LargeCollidableObject,
         Kill_Other,
         Wreck_TractorSalvage,
@@ -563,11 +564,11 @@ namespace Metatron
         Kill_EnergyNeutralizer = 0,
 		Kill_WarpScrambler,
 		Kill_ElectronicWarfare,
-		Kill_DestructibleSentryGun,
+        Kill_Destroyer,
+        Kill_Frigate,
+        Kill_DestructibleSentryGun,
 		Kill_BattleCruiser,						
-		Kill_Destroyer,				
 		Kill_Cruiser,				
-		Kill_Frigate,
 		Kill_LargeCollidableObject,
 		Kill_Other,
 		Kill_BattleShip,
