@@ -114,6 +114,8 @@ namespace Metatron.ActionModules
                         break;
                     case TargetTypes.LootSalvage:
                         TractorTarget(activeQueueTarget);
+                        TractorAllDistantWrecks();
+                        SalvageCloseWrecks();
                         break;
                 }
             }
@@ -637,7 +639,7 @@ namespace Metatron.ActionModules
 
             //First, if our object is within loot range, we can turn off any active tractor beams.
             var target = _entityProvider.EntityWrappersById[queueTarget.Id];
-            if (target.Distance <= (int)Ranges.LootActivate)
+            if (target.Distance <= 2000)
             {
                 //Loop all tractor beams, find one active and on this target.
                 foreach (var module in _ship.TractorBeamModules.Where(module => module.IsActive && module.TargetID == target.ID))
@@ -652,62 +654,132 @@ namespace Metatron.ActionModules
                     var cargoWindow = Core.Metatron.EveWindowProvider.GetWindowByItemId(target.ID);
                     if (LavishScriptObject.IsNullOrInvalid(cargoWindow))
                     {
-                        LogMessage(methodName, LogSeverityTypes.Standard, "Opening cargo of target wreck {0} ({1})",
-                                   target.Name, target.ID);
+                        LogMessage(methodName, LogSeverityTypes.Standard, "Opening cargo of target {0} ({1})", target.Name, target.ID);
                         target.Open();
                     }
-                    cargoWindow.LootAll();
+                    else
+                    {
+                        cargoWindow.LootAll();
+                    }
                 }
                 //De-queue and unlock the target.
                 //_targetQueue.DequeueTarget(queueTarget.Id);
                 //target.UnlockTarget();
             }
-            if (target.Distance <= _ship.SalvagerModules.Select(m => m.OptimalRange).Max())
+            if (target.GroupID == (int)GroupIDs.Wreck && target.Distance <= _ship.SalvagerModules.Select(m => m.OptimalRange.GetValueOrDefault(0)).Max())
             {
-                var salvagerNeeded = _ship.SalvagerModules.Any(module => module.IsActive && module.TargetID == target.ID) && target.GroupID == (int)GroupIDs.Wreck;
-                if (!salvagerNeeded)
+                var alreadySalvaging = _ship.SalvagerModules.Any(module => module.IsActive && module.TargetID == target.ID);
+                if (!alreadySalvaging)
                 {
-                    foreach (var module in _ship.SalvagerModules.Where(module => !module.IsActive && target.Distance <= module.OptimalRange.GetValueOrDefault(0)))
+                    var freeSalvager = _ship.SalvagerModules.FirstOrDefault(module => !module.IsActive && !module.IsDeactivating);
+                    if (freeSalvager != null)
                     {
-                        LogMessage(methodName, LogSeverityTypes.Debug, "Activating a free salvager on target \'{0}\' ({1}).",
-                                target.Name, target.ID);
-                        module.Activate();
-                        break;
+                        LogMessage(methodName, LogSeverityTypes.Debug, "Activating salvager on wreck \'{0}\' ({1}).", target.Name, target.ID);
+                        freeSalvager.Activate(target.ID);
                     }
                 }
             }
-
-
-            if (_ship.TractorBeamModules.Count > 0 && target.Distance <= _ship.TractorBeamModules.Select(m => m.OptimalRange).Max() && target.Distance >= (int)Ranges.LootActivate)
-            {
-                //It's -not- in range, so iterate all modules and see if I have a tractor on this target.
-                var tractorActive = _ship.TractorBeamModules.Any(module => module.IsActive && module.TargetID == target.ID);
-                //if (_movement.IsMoving && _movement.MovementType != MovementTypes.Warp)
-                //{
-                //    _movement.StopCurrentMovement(true);
-                //}
-                //If no tractor beam is active on this target, activate -one-.
-                if (!tractorActive)
-                {
-                    //Activate the first inactive tractor.
-                    foreach (var module in _ship.TractorBeamModules.Where(module => !module.IsActive && target.Distance <= module.OptimalRange.GetValueOrDefault(0)))
-                    {
-                        LogMessage(methodName, LogSeverityTypes.Debug, "Activating a free tractor beam on tractor target \'{0}\' ({1}).",
-                            target.Name, target.ID);
-                        module.Activate();
-                        break;
-                    }
-                }
-            }
-            else
-            {
-                LogMessage(methodName, LogSeverityTypes.Debug, "We have nothing in range of tractor beams or no tractor beams. Approaching target.");
-                var destination = new Destination(DestinationTypes.Entity, target.ID, 500.0);
-                _movement.QueueDestination(destination);
-            }
-            ChangeSalvageTarget(target);
 
         }
+        private void SalvageCloseWrecks()
+        {
+            var methodName = "SalvageCloseWrecks";
+            LogTrace(methodName);
+
+            var maxSalvagerRange = _ship.SalvagerModules.Any()
+                ? _ship.SalvagerModules.Select(m => m.OptimalRange.GetValueOrDefault(0)).Max()
+                : 0;
+            if (maxSalvagerRange == 0) return;
+
+            // Get all locked wrecks within salvager range
+            var closeWrecks = _targeting.GetLockedTractorTargets()
+                .Where(e => e.GroupID == (int)GroupIDs.Wreck && e.Distance <= maxSalvagerRange)
+                .ToList();
+
+            foreach (var wreck in closeWrecks)
+            {
+                // Skip if already being salvaged
+                if (_ship.SalvagerModules.Any(m => m.IsActive && m.TargetID == wreck.ID)) continue;
+
+                // Find a free salvager not currently active
+                var freeSalvager = _ship.SalvagerModules.FirstOrDefault(m => !m.IsActive && !m.IsDeactivating);
+                if (freeSalvager == null) break; // No more free salvagers
+
+                LogMessage(methodName, LogSeverityTypes.Debug, "Activating salvager on close wreck \'{0}\' ({1}).",
+                    wreck.Name, wreck.ID);
+                freeSalvager.Activate(wreck.ID);
+            }
+            // Loot cargo containers within 2500m
+            var closeContainers = _targeting.GetLockedTractorTargets()
+                .Where(e => e.GroupID == (int)GroupIDs.CargoContainer && e.Distance <= 2500)
+                .ToList();
+
+            foreach (var container in closeContainers)
+            {
+                if (container.ToEntity.IsWreckEmpty) continue;
+                var cargoWindow = Core.Metatron.EveWindowProvider.GetWindowByItemId(container.ID);
+                if (LavishScriptObject.IsNullOrInvalid(cargoWindow))
+                {
+                    LogMessage(methodName, LogSeverityTypes.Debug, "Opening cargo container \'{0}\' ({1}).", container.Name, container.ID);
+                    container.Open();
+                }
+                else
+                {
+                    LogMessage(methodName, LogSeverityTypes.Debug, "Looting cargo container \'{0}\' ({1}).", container.Name, container.ID);
+                    cargoWindow.LootAll();
+                }
+            }
+
+        }
+
+        private void TractorAllDistantWrecks()
+        {
+            var methodName = "TractorAllDistantWrecks";
+            LogTrace(methodName);
+
+            if (_ship.TractorBeamModules.Count == 0) return;
+
+            var maxTractorRange = _ship.TractorBeamModules.Select(m => m.OptimalRange.GetValueOrDefault(0)).Max();
+
+            var distantTargets = _targeting.GetLockedTractorTargets()
+                .Where(e => e.Distance > 2000 && e.Distance <= maxTractorRange)
+                .ToList();
+
+            foreach (var distantTarget in distantTargets)
+            {
+                if (_ship.TractorBeamModules.Any(m => m.IsActive && m.TargetID == distantTarget.ID)) continue;
+                var freeTractor = _ship.TractorBeamModules.FirstOrDefault(m => !m.IsActive && !m.IsDeactivating);
+                if (freeTractor == null) break;
+                LogMessage(methodName, LogSeverityTypes.Debug, "Activating tractor beam on distant target \'{0}\' ({1}, {2}m).",
+                    distantTarget.Name, distantTarget.ID, distantTarget.Distance);
+                freeTractor.Activate(distantTarget.ID);
+            }
+
+            foreach (var module in _ship.TractorBeamModules.Where(m => m.IsActive))
+            {
+                if (!_entityProvider.EntityWrappersById.ContainsKey(module.TargetID)) continue;
+                var moduleTarget = _entityProvider.EntityWrappersById[module.TargetID];
+                if (moduleTarget.Distance <= 2000)
+                {
+                    LogMessage(methodName, LogSeverityTypes.Debug, "Deactivating tractor on \'{0}\' now within 2000m.", moduleTarget.Name);
+                    module.Deactivate();
+                }
+            }
+
+            // Approach farthest wreck/container if any are beyond tractor range
+            var outOfRangeTargets = _targeting.GetLockedTractorTargets()
+                .Where(e => e.Distance > 65000)
+                .ToList();
+
+            if (outOfRangeTargets.Any())
+            {
+                var farthest = outOfRangeTargets.OrderByDescending(e => e.Distance).First();
+                LogMessage(methodName, LogSeverityTypes.Debug, "Wreck \'{0}\' ({1}) is beyond tractor range at {2}m, approaching.",
+                    farthest.Name, farthest.ID, farthest.Distance);
+                var destination = new Destination(DestinationTypes.Entity, farthest.ID, 60000.0);
+                _movement.QueueDestination(destination);
+            }
+        }  // <-- closing brace of TractorAllDistantWrecks
 
         private void ChangeSalvageTarget(IEntityWrapper target)
         {

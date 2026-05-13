@@ -479,6 +479,8 @@ namespace Metatron.Core
                                Metatron.MissionRunner.ActiveMission.Type.Contains("Mining");
                     case BotModes.CombatAssist:
                         return false;
+                    case BotModes.Exploration:
+                        return true;
                     default:
                         return true;
                 }

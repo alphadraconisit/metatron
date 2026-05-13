@@ -117,6 +117,16 @@ namespace Metatron.BehaviorModules
                 return;
             }
 
+            // Always build salvage list regardless of inventory state
+            if (_salvageConfiguration.WaitForSafetyConfirmation)
+            {
+                ValidateSalvageRequests();
+            }
+            else
+            {
+                BuildSalvageList();
+            }
+
             if (!_ship.IsInventoryReady) return;
 
             StartPulseProfiling();
@@ -125,17 +135,7 @@ namespace Metatron.BehaviorModules
             if (_meCache.InSpace)
             {
                 GetEntities();
-
                 _wreckCheck = CheckWrecks();
-            }
-
-            if (_salvageConfiguration.WaitForSafetyConfirmation)
-            {
-                ValidateSalvageRequests();
-            }
-            else
-            {
-                BuildSalvageList();
             }
             //CleanupOldSites();
 
@@ -233,6 +233,19 @@ namespace Metatron.BehaviorModules
                 _salvageState = SalvagingStates.Defend;
                 return;
             }
+            var ratsOnGrid = _entityProvider.EntityWrappers.Any(e =>
+    e.IsNPC &&
+    e.CategoryID == (int)CategoryIDs.Entity &&
+    !Core.Metatron.Attackers.IsConcordTarget(e.GroupID) &&
+    Core.Metatron.Attackers.IsRatTarget(e) &&
+    e.Distance < (int)Ranges.Warp);
+
+            if (ratsOnGrid)
+            {
+                LogMessage(methodName, LogSeverityTypes.Standard, "Rats detected on grid while salvaging, warping to station.");
+                _moveToDropOff = true;
+                return;
+            }
             LogTrace(methodName, "ArrivedAtSite:", _arrivedAtSite);
 
             //If it's an error state, return.
@@ -285,6 +298,7 @@ namespace Metatron.BehaviorModules
                 //If the NPC check and player check passed, kill shit
                 if (_wreckCheck)
                 {
+                    _arrivedAtSite = true; // Mark as arrived once wrecks are detected
                     _salvageState = SalvagingStates.Salvage;
                     return;
                 }
@@ -429,15 +443,15 @@ namespace Metatron.BehaviorModules
             var methodName = "MoveToNextBookmark";
             LogTrace(methodName);
 
-            //_dropCargo = true;
-
-            if (_currentSalvageSite != null && _arrivedAtSite)
+            // Delete current site bookmark only if we've finished it (no more wrecks)
+            if (_currentSalvageSite != null && _arrivedAtSite && _wreckNpcEntities.Count == 0)
             {
-                LogMessage(methodName, LogSeverityTypes.Standard, "Site is clear");
-                _arrivedAtSite = false;
+                LogMessage(methodName, LogSeverityTypes.Standard, "Site is clear, removing bookmark {0}.", _currentSalvageSite.Label);
                 Core.Metatron.BookMarkCache.RemoveCachedBookMark(_currentSalvageSite);
                 _queuedSalvageSites.RemoveAll(b => b.Id == _currentSalvageSite.Id);
-            }
+                _currentSalvageSite = null;
+            }   
+
             if (Core.Metatron.EveWindowProvider.GetInventoryWindow().IsValid)
             {
                 LogMessage(methodName, LogSeverityTypes.Debug, "Stacking cargo");
@@ -454,11 +468,23 @@ namespace Metatron.BehaviorModules
             {
                 _currentSalvageSite = _queuedSalvageSites.OrderBy(b => GetJumpsToBookmark(b)).FirstOrDefault();
 
+                // Verify bookmark still exists in cache before warping
+                var bookmarkExists = Core.Metatron.BookMarkCache.GetBookMarksStartingWith(
+                    Core.Metatron.Config.MovementConfig.SalvagingPrefix, false)
+                    .Any(b => b.Id == _currentSalvageSite.Id);
+
+                if (!bookmarkExists)
+                {
+                    LogMessage(methodName, LogSeverityTypes.Standard, "Bookmark {0} no longer exists, removing from queue.", _currentSalvageSite.Id);
+                    _queuedSalvageSites.RemoveAll(b => b.Id == _currentSalvageSite.Id);
+                    _currentSalvageSite = null;
+                    return;
+                }
+
                 var destination = new Destination(DestinationTypes.BookMark, _currentSalvageSite.Id);
                 _movement.QueueDestination(destination);
             }
         }
-
         private int GetJumpsToBookmark(CachedBookMark b)
         {
             var methodName = "GetJumpsToBookmark";

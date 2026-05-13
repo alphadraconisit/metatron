@@ -284,7 +284,8 @@ namespace Metatron
         Missioning,
         BoostCanOrca,
         BoostOrca,
-        Freighting
+        Freighting,
+        Exploration
     }
 
     public enum MissionStates

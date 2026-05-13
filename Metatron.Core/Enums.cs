@@ -788,7 +788,8 @@ namespace Metatron
         BoostOrca,
         Freighting,
         CombatAssist,
-        JumpStabilityTest
+        JumpStabilityTest,
+        Exploration
     }
 
     public enum MissionStates

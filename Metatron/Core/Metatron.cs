@@ -131,6 +131,7 @@ namespace Metatron.Core
 		internal static Ratting Ratting;
         internal static CombatAssist CombatAssist;
         internal static Salvaging Salvaging;
+        internal static Exploration Exploration;
         internal static CallbackDelegate LogCallback;
         #endregion
 
@@ -298,9 +299,9 @@ namespace Metatron.Core
                 Movement, Ship, AsteroidBelts, Config.MovementConfig, Alerts, TargetQueue, Attackers);
             CombatAssist = new CombatAssist(Social, MeCache, Bookmarks, Config.SalvageConfig, Config.RattingConfig, _anomalyProvider, EntityProvider, _anomalyClaimTracker, _safespots,
                 Movement, Ship, AsteroidBelts, Config.MovementConfig, Alerts, TargetQueue, Attackers);
-            Salvaging = new Salvaging(Social, MeCache, Bookmarks, Config.SalvageConfig, EntityProvider, _safespots, Movement, Ship, Config.MovementConfig, Alerts, TargetQueue, Attackers, 
+            Salvaging = new Salvaging(Social, MeCache, Bookmarks, Config.SalvageConfig, EntityProvider, _safespots, Movement, Ship, Config.MovementConfig, Alerts, TargetQueue, Attackers,
                 new InventoryProvider(Logging, _eveWindowProvider, MeCache.Ship, _isxeveProvider.Eve), _isxeveProvider);
-
+            Exploration = new Exploration(MeCache, EntityProvider, Movement, Ship, _safespots, _isxeveProvider);
 
             #endregion
 

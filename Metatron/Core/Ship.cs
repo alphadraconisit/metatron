@@ -2042,8 +2042,17 @@ namespace Metatron.Core
                         GetRangeModifierFromModule(module) : GetRangeModifierFromCharge(charge);
 
                     double minimumRange = baseOptimal * rangeModifier * 0.75;
-                    double maximumRange = baseOptimal * rangeModifier + module.AccuracyFalloff.GetValueOrDefault(0);
-
+                    double maximumRange;
+                    if (rangeModifier < 1.0)
+                    {
+                        // Short range ammo (Conflagration etc): only select within optimal range
+                        maximumRange = baseOptimal * rangeModifier;
+                    }
+                    else
+                    {
+                        // Long range ammo (Scorch etc): select up to optimal + 2x falloff
+                        maximumRange = baseOptimal * rangeModifier + (accuracyFalloff * 2);
+                    }
                     LogMessage(methodName, LogSeverityTypes.Debug, "Calculated min range of {0} for charge {1} ({2} * {3} * 0.5)",
                         minimumRange, charge.Name, baseOptimal, rangeModifier);
                     LogMessage(methodName, LogSeverityTypes.Debug, "Calculated max range of {0} for charge {1} ({2} * {3} + {4})",

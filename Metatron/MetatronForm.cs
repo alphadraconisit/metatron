@@ -669,21 +669,21 @@ namespace Metatron
             //Cargo
             if (_locationTypesByText.Any(entry => entry.Value == config.CargoConfig.DropoffLocation.LocationType))
                 comboBoxDropoffType.SelectedItem = _locationTypesByText.First(entry => entry.Value == config.CargoConfig.DropoffLocation.LocationType).Key;
-            textBoxDropoffBookmarkLabel.Text = config.CargoConfig.DropoffLocation.BookmarkLabel;
+            textBoxDropoffBookmarkLabel.Text = config.CargoConfig.DropoffLocation.BookmarkLabel ?? string.Empty;
             textBoxDropoffID.Text = config.CargoConfig.DropoffLocation.EntityID.ToString();
             textBoxDropoffHangarDivision.Text = config.CargoConfig.DropoffLocation.HangarDivision.ToString();
 
 			if (_locationTypesByText.Any(entry => entry.Value == config.CargoConfig.PickupLocation.LocationType))
 				comboBoxPickupType.SelectedItem = _locationTypesByText.First(entry => entry.Value == config.CargoConfig.PickupLocation.LocationType).Key;
-            textBoxPickupName.Text = config.CargoConfig.PickupLocation.BookmarkLabel;
+            textBoxPickupName.Text = config.CargoConfig.PickupLocation.BookmarkLabel ?? string.Empty;
             textBoxPickupID.Text = config.CargoConfig.PickupLocation.EntityID.ToString();
             textPickupHangarDivision.Text = config.CargoConfig.PickupLocation.HangarDivision.ToString();
 
-            textBoxPickupSystemBookmark.Text = config.CargoConfig.PickupSystemBookmark;
+            textBoxPickupSystemBookmark.Text = config.CargoConfig.PickupSystemBookmark ?? string.Empty;
 
             textBoxCargoFullThreshold.Text = config.CargoConfig.CargoFullThreshold.ToString();
 
-            textBoxJetcanNameFormat.Text = config.CargoConfig.CanNameFormat;
+            textBoxJetcanNameFormat.Text = config.CargoConfig.CanNameFormat ?? string.Empty;
             checkBoxAlwaysPopCans.Checked = config.CargoConfig.AlwaysPopCans;
 
             //Max Runtime
@@ -818,7 +818,7 @@ namespace Metatron
             //checkBoxSalvageToCorp.Checked = config.SalvageConfig.SaveBookmarksForCorporation;
             checkBoxSalvageAfterCombat.Checked = config.SalvageConfig.LootWrecksAfterCombat;
             waitForSafetyCheckbox.Checked = config.SalvageConfig.WaitForSafetyConfirmation;
-            textBoxSalvageBookmarkLabel.Text = config.SalvageConfig.SalvageBookmarkFolderLabel;
+            textBoxSalvageBookmarkLabel.Text = config.SalvageConfig.SalvageBookmarkFolderLabel ?? string.Empty;
         }
 
         private void ShowError(string errorText)
@@ -931,6 +931,7 @@ namespace Metatron
             _botModesByText.Add("Jump Stability Test", BotModes.JumpStabilityTest);
             _botModesByText.Add("Combat Assist", BotModes.CombatAssist);
             _botModesByText.Add("Dedicated Salvager", BotModes.Salvaging);
+            _botModesByText.Add("Exploration", BotModes.Exploration);
             foreach (var value in _botModesByText.Keys)
             {
                 comboBoxBotMode.Items.Add(value);

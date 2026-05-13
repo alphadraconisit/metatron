@@ -316,6 +316,7 @@
     <Compile Include="BehaviorModules\PartialBehaviors\MoveToDropOffLocationPartialBehavior.cs" />
     <Compile Include="BehaviorModules\PartialBehaviors\PartialBehaviorBase.cs" />
     <Compile Include="BehaviorModules\CombatAssist.cs" />
+    <Compile Include="BehaviorModules\Exploration.cs" />
     <Compile Include="BehaviorModules\Salvaging.cs" />
     <Compile Include="BehaviorModules\Ratting.cs" />
     <Compile Include="BigInteger.cs" />

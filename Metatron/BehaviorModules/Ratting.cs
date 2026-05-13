@@ -16,8 +16,8 @@ namespace Metatron.BehaviorModules
 		private RattingStates _rattingState = RattingStates.Idle;
 		private bool _npcCheck, _pcCheck, _isWipingThisSpawn, _doWarpInCheck = true;
 
-	    private int PulsesToWaitForRats = 5;
-		private int _warpInCheckCounter = 5;
+	    private int PulsesToWaitForRats = 10;
+		private int _warpInCheckCounter = 10;
 
 	    private long? _selectedAnomalyId;
 	    private ChangeAnomalyStates _changeAnomalyState = ChangeAnomalyStates.BookmarkSiteForSalvage;
@@ -101,29 +101,32 @@ namespace Metatron.BehaviorModules
 			_randomWaitObject.AddWait(new KeyValuePair<int, int>(5, 15), 10);
 		}
 
-		public override void Pulse()
-		{
-			if (!ShouldPulse())
-				return;
+        public override void Pulse()
+        {
+            if (!ShouldPulse())
+                return;
 
-			//if I'm moving in any way other than approaching something, don't do any other logic.
-			if (_movement.IsMoving && (_movement.MovementType != MovementTypes.Approach))
-			{
-				//Core.Metatron.Logging.LogMessage(ObjectName, new LogEventArgs(LogSeverityTypes.Debug,
-				//methodName, "Not pulsing due to moving in some way other than approach."));
-				return;
-			}
+            // Always update entity list so rat check works even while moving
+            if (_meCache.InSpace)
+            {
+                GetEntities();
+            }
 
-		    if (!_ship.IsInventoryReady) return;
+            //if I'm moving in any way other than approaching something, don't do any other logic.
+            if (_movement.IsMoving && (_movement.MovementType != MovementTypes.Approach))
+            {
+                return;
+            }
 
-			StartPulseProfiling();
+            if (!_ship.IsInventoryReady) return;
 
-			//if in space, repopulate special npcs
-			if (_meCache.InSpace)
-			{
-			    GetEntities();
+            StartPulseProfiling();
 
-			    RepopulateSpecialNpcs();
+            //if in space, repopulate special npcs
+            if (_meCache.InSpace)
+            {
+
+                RepopulateSpecialNpcs();
 				RepopulateEwarNpcs();
 				//Do the NPC check
 				_npcCheck = CheckNpcs();
@@ -424,7 +427,8 @@ namespace Metatron.BehaviorModules
             {
                 MoveToNextAsteroidBelt();
             }
-		}
+            _rattingState = RattingStates.Idle;
+        }
 
         private void MoveToNextAnomaly()
         {
@@ -434,18 +438,13 @@ namespace Metatron.BehaviorModules
             switch (_changeAnomalyState)
             {
                 case ChangeAnomalyStates.BookmarkSiteForSalvage:
-                    BookmarkAnomalyForSalvage();
-
-                    //Clear the selected anomaly
                     _selectedAnomalyId = null;
-
                     _changeAnomalyState = ChangeAnomalyStates.SelectAnomaly;
                     goto case ChangeAnomalyStates.SelectAnomaly;
                 case ChangeAnomalyStates.SelectAnomaly:
                     {
                         var selectedAnomaly = SelectAnomaly();
-
-                        //If none, safe up.
+                        // ... rest of SelectAnomaly code
                         if (selectedAnomaly == null)
                         {
                             LogMessage(methodName, LogSeverityTypes.Standard, "Error: Could not find an anomaly matching selected anomalies.");
@@ -488,8 +487,17 @@ namespace Metatron.BehaviorModules
                     }
                 case ChangeAnomalyStates.MoveToAnomaly:
                     {
-                        var selectedAnomaly = _anomalyProvider.GetAnomalies().FirstOrDefault(a => a.ID == _selectedAnomalyId.Value);
+                        // Do not warp if rats are still on grid
+						if (_ratNpcEntities.Count > 0)
+						{
+							//Un-set the do warpin check for this belt
+							_doWarpInCheck = false;
+							_warpInCheckCounter = PulsesToWaitForRats;
+							// Reset anomaly state machine so we don't warp while rats are present
+							_changeAnomalyState = ChangeAnomalyStates.BookmarkSiteForSalvage;
+						}
 
+                        var selectedAnomaly = _anomalyProvider.GetAnomalies().FirstOrDefault(a => a.ID == _selectedAnomalyId.Value);
                         if (selectedAnomaly == null)
                         {
                             LogMessage(methodName, LogSeverityTypes.Standard, "Error: No anomaly exists for selected anomaly ID {0}.", _selectedAnomalyId.Value);
@@ -509,6 +517,8 @@ namespace Metatron.BehaviorModules
 							SystemAnomalyId = selectedAnomaly.ID,
 							WarpToDistance = warpToDistance,
                         };
+                        BookmarkAnomalyForSalvage();
+
                         LogMessage(methodName, LogSeverityTypes.Standard, "Moving to cosmic anomaly \"{0} - {1}\" ({2}).",
                             selectedAnomaly.Name, selectedAnomaly.DungeonName, selectedAnomaly.ID);
                         _movement.QueueDestination(destination);
@@ -639,14 +649,17 @@ namespace Metatron.BehaviorModules
 			var methodName = "CheckNpcs";
 			LogTrace(methodName);
 
-			//Firstly determine if rats are present
-			if (_ratNpcEntities.Count > 0)
-			{
-				//Un-set the do warpin check for this belt
-				_doWarpInCheck = false;
+            //Firstly determine if rats are present
+            if (_ratNpcEntities.Count > 0)
+            {
+                //Un-set the do warpin check for this belt
+                _doWarpInCheck = false;
+                _warpInCheckCounter = PulsesToWaitForRats; // Reset counter whenever rats are present
+                                                           // ADD THIS LINE:
+                _changeAnomalyState = ChangeAnomalyStates.BookmarkSiteForSalvage;
 
-				//Alright, if I'm not chaining or I'm wiping this spawn, return true.
-				if (!ShouldChainSpawns || _isWipingThisSpawn)
+                //Alright, if I'm not chaining or I'm wiping this spawn, return true.
+                if (!ShouldChainSpawns || _isWipingThisSpawn)
 				{
 					LogMessage(methodName, LogSeverityTypes.Debug, "Shouldn't chain spawns or we're wiping this spawn, npc check passed.");
 					return true;
@@ -718,18 +731,17 @@ namespace Metatron.BehaviorModules
 				LogMessage(methodName, LogSeverityTypes.Debug, "Only one type of rat detected, probably a chain in progress. NPC check failed.");
 				return false;
 			}
-			
-			if (_doWarpInCheck)
-			{
-				//If nothing's here delay a bit for warp-ins
-				if (!_rattingConfiguration.IsAnomalyMode && _asteroidBelts.IsAtAsteroidBelt() && --_warpInCheckCounter >= 0)
-				{
-					LogMessage(methodName, LogSeverityTypes.Debug, "Waiting a pulse for rats...");
-					return true;
-				}
-			}
-			return false;
-		}
+
+            if (_doWarpInCheck)
+            {
+                if (--_warpInCheckCounter >= 0)
+                {
+                    LogMessage(methodName, LogSeverityTypes.Debug, "Waiting a pulse for rats...");
+                    return true;
+                }
+            }
+            return false;
+        }
 
 		/// <summary>
 		/// Determine if there are any PCs with us. Returns true if good to stay, false otherwise.

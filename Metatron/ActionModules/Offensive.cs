@@ -35,6 +35,9 @@ namespace Metatron.ActionModules
         private DateTime _nextCombatAssistRequest = DateTime.Now;
         private readonly int _combatAssistRequestFrequency = 10;
 
+        // ADD IT HERE:
+        private readonly Dictionary<Int64, DateTime> _targetLockTimes = new Dictionary<Int64, DateTime>();
+
         private readonly ITargetQueue _targetQueue;
         private readonly IEntityProvider _entityProvider;
         private readonly IShip _ship;
@@ -70,7 +73,8 @@ namespace Metatron.ActionModules
 
             _entitiesToKill = GetKillQueueTargetsSortedByPriority();
 
-            if (_entitiesToKill.All(t => t.Distance > _ship.GetMaximumWeaponRange()) || Core.Metatron.Movement.IsMoving)
+            if (_entitiesToKill.All(t => t.Distance > GetEffectiveWeaponRange()) || Core.Metatron.Movement.IsMoving)
+
             {
                 _ship.DeactivateModuleList(_ship.GangLinkModules, true);
             }
@@ -127,6 +131,12 @@ namespace Metatron.ActionModules
                     _blacklistedEntities.Remove(target.Key);
                 }
             }
+            // Clean up old lock times
+            foreach (var key in _targetLockTimes.Keys.ToList())
+            {
+                if ((DateTime.Now - _targetLockTimes[key]).TotalSeconds > 30)
+                    _targetLockTimes.Remove(key);
+            }
             EndPulseProfiling();
         }
 
@@ -135,7 +145,7 @@ namespace Metatron.ActionModules
             var targets = _targetQueue.Targets
                 .Join(_entityProvider.EntityWrappers, target => target.Id, wrapper => wrapper.ID, (queueTarget, entity) => new { queueTarget, entity })
                 .Where(join => join.queueTarget.Type == TargetTypes.Kill)
-                .Where(join => join.entity.Distance < _ship.GetMaximumWeaponRange())
+                .Where(join => join.entity.Distance < GetEffectiveWeaponRange())
                 .OrderBy(join => join.queueTarget.Priority)  // First sort by Priority
                 .ThenByDescending(join => join.queueTarget.SubPriority)  // Then sort by SubPriority
                 .Select(join => join.entity);
@@ -158,7 +168,7 @@ namespace Metatron.ActionModules
             if (Core.Metatron.ModuleManager.IsNonCombatMode) return;
 
             if (_ship.GangLinkModules.Count > 0 &&
-                    !_ship.GangLinkModules[0].IsActive && targets.Any(t => t.Distance < _ship.GetMaximumWeaponRange()))
+                !_ship.GangLinkModules[0].IsActive && targets.Any(t => t.Distance < GetEffectiveWeaponRange()))
             {
                 LogMessage(methodName, LogSeverityTypes.Standard, "Activating bastion module.");
                 _ship.ActivateModuleList(_ship.GangLinkModules, true);
@@ -169,9 +179,17 @@ namespace Metatron.ActionModules
 
             if (Core.Metatron.MeCache.ActiveTargetId <= 0)
             {
-                LogMessage(methodName, LogSeverityTypes.Standard, "We have no active target. Making entity \"{0}\" ({1}) the active target.",
-                    target.Name, target.ID);
-                target.MakeActiveTarget();
+                if (Core.Metatron.MeCache.Targets.Contains(target))
+                {
+                    LogMessage(methodName, LogSeverityTypes.Standard, "We have no active target. Making entity \"{0}\" ({1}) the active target.",
+                        target.Name, target.ID);
+                    target.MakeActiveTarget();
+                }
+                else
+                {
+                    LogMessage(methodName, LogSeverityTypes.Debug, "No active target but \"{0}\" ({1}) is not yet locked, waiting.",
+                        target.Name, target.ID);
+                }
             }
 
             //Move for the entity
@@ -209,8 +227,30 @@ namespace Metatron.ActionModules
             // Initialize killTarget to the highest priority target by default
             IEntityWrapper killTarget = sortedKillQueueTargets.First();
 
+            // If guns are already firing on a target, prefer to keep firing on it
+            // as long as it has the same priority as the top priority target (avoid constant switching)
+            if (_turretTargetId > 0 && Core.Metatron.EntityProvider.EntityWrappersById.ContainsKey(_turretTargetId))
+            {
+                var currentTurretTarget = Core.Metatron.EntityProvider.EntityWrappersById[_turretTargetId];
+                var currentQueueTarget = sortedKillQueueTargets.FirstOrDefault(t => t.ID == _turretTargetId);
+                var topQueueTarget = Core.Metatron.Targeting.QueueTargetsByEntityId.ContainsKey(sortedKillQueueTargets.First().ID)
+                    ? Core.Metatron.Targeting.QueueTargetsByEntityId[sortedKillQueueTargets.First().ID]
+                    : null;
+                var currentQueueEntry = Core.Metatron.Targeting.QueueTargetsByEntityId.ContainsKey(_turretTargetId)
+                    ? Core.Metatron.Targeting.QueueTargetsByEntityId[_turretTargetId]
+                    : null;
+
+                if (currentQueueTarget != null && currentQueueEntry != null && topQueueTarget != null &&
+                    currentQueueEntry.Priority == topQueueTarget.Priority)
+                {
+                    killTarget = currentTurretTarget;
+                }
+            }
+
             // Execute the kill command on the selected target
             Kill(killTarget);
+            if (!_targetLockTimes.ContainsKey(killTarget.ID))
+                _targetLockTimes[killTarget.ID] = DateTime.Now;
         }
 
         public override bool ShouldPulse()
@@ -273,6 +313,11 @@ namespace Metatron.ActionModules
             bool shouldBeFighting = (Core.Metatron.Attackers.ThreatEntities.Count > 0 || _isCombatTargetLocked) && !Core.Metatron.Defense.IsFleeing;
             LogTrace(methodName, shouldBeFighting.ToString());
             return shouldBeFighting;
+        }
+
+        private double GetEffectiveWeaponRange()
+        {
+            return _ship.GetMaximumWeaponRange() * 1.15;
         }
 
         private void Kill(IEntityWrapper target)
@@ -346,21 +391,6 @@ namespace Metatron.ActionModules
                         dronesInUse = UseDrones(entity);
 
                         if (dronesInUse || ChangeTargetForDrones(entity)) break;
-                    }
-
-                    var entityDamageProfile = Core.Metatron.Attackers.GetDamageProfileFromNpc(entity.GroupID);
-                    //Now check turrets.
-                    //Keep track of last type ID so I can skip re-checking a duplicate turret, minor optimization)
-                    if (!turretsInUse && !_activatedTurrets)
-                    {
-                        turretsInUse = UseTurrets(entity, entityDamageProfile);
-                    }
-
-                    //Last, missiles.
-                    //Again, minor optimization to avoid recheckign duplicate modules
-                    if (!launchersInUse && !_activatedLaunchers)
-                    {
-                        launchersInUse = UseLaunchers(entity, entityDamageProfile);
                     }
                 }
             }
@@ -985,6 +1015,18 @@ namespace Metatron.ActionModules
                     //If the module isn't on our high priority target deactivate.
                     if (moduleTarget.ID != target.ID)
                     {
+                        // Suppress deactivation for 5 seconds after a target relock to avoid
+                        // triggering on stale module TargetID after unlock/relock cycles
+                        var recentlyLocked = _targetLockTimes.ContainsKey(target.ID) &&
+                                             (DateTime.Now - _targetLockTimes[target.ID]).TotalSeconds < 5;
+                        if (recentlyLocked)
+                        {
+                            LogMessage(methodName, LogSeverityTypes.Debug,
+                                       "Suppressing mismatch deactivation on module \'{0}\' - target recently relocked.",
+                                       moduleItem.Name);
+                            continue;
+                        }
+
                         LogMessage(methodName, LogSeverityTypes.Debug,
                                    "Deactivating module \'{0}\' with target \'{1}\' ({2}, {3}) due to active target mismatch.",
                                    moduleItem.Name, moduleTarget.Name, moduleTarget.ID, moduleTarget.Distance);
